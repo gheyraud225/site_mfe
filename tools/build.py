@@ -7,8 +7,9 @@ les zones délimitées par des marqueurs, par exemple
     <!-- build:header -->  ...contenu généré...  <!-- /build:header -->
 
 Il insère l'en-tête et le pied de page communs (tools/partials/), génère la
-liste des communiqués à partir de tools/communiques.json, puis met à jour
-sitemap.xml et les redirections des anciennes adresses WordPress (.htaccess).
+liste des communiqués et les citations de l'accueil à partir de
+tools/communiques.json, puis met à jour sitemap.xml et les redirections des
+anciennes adresses WordPress (.htaccess).
 
 Usage :  python3 tools/build.py          (régénère le site)
          python3 tools/build.py --check  (échoue si quelque chose n'est pas à jour)
@@ -105,11 +106,11 @@ def remplacer_zone(texte: str, nom: str, contenu: str, chemin: str, html_comment
     motif = re.compile(re.escape(debut) + r".*?" + re.escape(fin), re.S)
     if not motif.search(texte):
         raise SystemExit(f"Marqueur « {debut} » introuvable dans {chemin}")
-    return motif.sub(lambda _: f"{debut}{contenu}{fin}", texte, count=1)
+    return motif.sub(lambda _: f"{debut}{contenu}{fin}", texte)
 
 
 def zones_presentes(texte: str) -> list[str]:
-    return re.findall(r"<!-- build:([\w-]+) -->", texte)
+    return list(dict.fromkeys(re.findall(r"<!-- build:([\w-]+) -->", texte)))
 
 
 # --------------------------------------------------------------------------- données
@@ -132,6 +133,10 @@ def charger_donnees() -> dict:
         for doc in c.get("documents", []):
             if not (ROOT / DOCS_DIR / doc["fichier"]).is_file():
                 raise SystemExit(f"Document manquant : {DOCS_DIR}/{doc['fichier']} ({c['slug']})")
+        if "citation" in c:
+            for cle in ("texte", "auteur", "source"):
+                if not c["citation"].get(cle):
+                    raise SystemExit(f"Citation incomplète (champ « {cle} ») : {c['slug']}")
     items.sort(key=lambda c: c["date"], reverse=True)
     return data
 
@@ -148,51 +153,64 @@ def rendre_documents(c: dict, root: str) -> str:
     if not docs:
         if c.get("texte"):
             return ""
-        return '<p class="press-card__nodoc">Le document original n’est plus disponible en ligne.</p>'
+        return '<p class="press-entry__nodoc">Le document original n’est plus disponible en ligne.</p>'
     li = []
     for d in docs:
         li.append(
             f'<li><a class="doc-link" href="{root}{DOCS_DIR}/{esc(d["fichier"])}">'
-            f'{icone("file")}<span class="doc-link__text">{esc(d["titre"])}'
-            f'<span class="doc-link__meta">PDF · {taille_fichier(d["fichier"])}</span></span>'
-            f'{icone("download", "icon doc-link__dl")}</a></li>'
+            f'{icone("file")}<span class="doc-link__text">{esc(d["titre"])}</span>'
+            f'<span class="doc-link__meta">PDF, {taille_fichier(d["fichier"])}</span></a></li>'
         )
-    return f'<ul class="doc-list">{"".join(li)}</ul>'
+    return f'<ul class="doc-list" aria-label="Documents">{"".join(li)}</ul>'
+
+
+def guillemets(texte: str) -> str:
+    return esc(f"« {texte} »")
 
 
 def rendre_communique(c: dict, themes: dict, root: str) -> str:
+    cit = c.get("citation")
     recherche = normalise(" ".join([
         c["titre"], c["resume"], " ".join(c.get("avec", [])), c.get("contacts", ""),
         " ".join(themes[t] for t in c["themes"]), " ".join(c.get("texte", [])),
-        date_fr(c["date"]),
+        cit["texte"] if cit else "", date_fr(c["date"]),
     ]))
+    slug = esc(c["slug"])
     parts = [
-        f'<li class="press-item" id="{esc(c["slug"])}" data-themes="{" ".join(c["themes"])}" '
+        f'<li class="press-item" id="{slug}" data-themes="{" ".join(c["themes"])}" '
         f'data-search="{esc(recherche)}">',
-        '<article class="press-card">',
-        '<div class="press-card__meta">',
+        '<article class="press-entry">',
+        '<div class="press-entry__meta">',
         f'<time datetime="{c["date"]}">{date_fr(c["date"])}</time>',
         rendre_tags(c, themes),
         '</div>',
-        f'<h3 class="press-card__title">{esc(c["titre"])}</h3>',
-        f'<p class="press-card__summary">{esc(c["resume"])}</p>',
+        f'<h3 class="press-entry__title">{esc(c["titre"])}</h3>',
+        f'<div class="press-entry__body" id="texte-{slug}" data-more="clamp">',
+        f'<p class="press-entry__summary">{esc(c["resume"])}</p>',
     ]
+    if cit:
+        parts.append(
+            f'<figure class="press-quote"><blockquote><p>{guillemets(cit["texte"])}</p></blockquote>'
+            f'<figcaption>{esc(cit["auteur"])}</figcaption></figure>'
+        )
     if c.get("avec"):
-        parts.append(f'<p class="press-card__with"><span>Avec</span> {esc(" · ".join(c["avec"]))}</p>')
+        parts.append(f'<p class="press-entry__with"><span>Avec</span> {esc(" · ".join(c["avec"]))}</p>')
     if c.get("contacts"):
-        parts.append(f'<p class="press-card__with"><span>Contacts</span> {esc(c["contacts"])}</p>')
+        parts.append(f'<p class="press-entry__with"><span>Contacts</span> {esc(c["contacts"])}</p>')
     if c.get("texte"):
         paras = "".join(f"<p>{esc(p)}</p>" for p in c["texte"])
         parts.append(
-            '<details class="press-card__more"><summary>Lire le communiqué complet'
-            f'{icone("chevron", "icon press-card__chev")}</summary>'
-            f'<div class="press-card__text">{paras}</div></details>'
+            '<details class="press-entry__full"><summary>Lire le communiqué complet'
+            f'{icone("chevron", "icon press-entry__chev")}</summary>'
+            f'<div class="press-entry__text">{paras}</div></details>'
         )
-    parts.append('<div class="press-card__footer">')
+    parts.append('</div>')
+    parts.append('<div class="press-entry__footer">')
     parts.append(rendre_documents(c, root))
     parts.append(
-        f'<button class="link-btn" type="button" data-copy-link="#{esc(c["slug"])}">'
-        f'{icone("link")}<span>Copier le lien</span></button>'
+        f'<button class="share-btn" type="button" data-share="#{slug}">'
+        f'{icone("share")}<span class="share-btn__label">Partager</span>'
+        f'<span class="sr-only"> : {esc(c["titre"])}</span></button>'
     )
     parts.append('</div></article></li>')
     return "".join(parts)
@@ -206,7 +224,7 @@ def rendre_liste(data: dict, root: str) -> str:
     blocs = []
     for annee, items in par_annee.items():
         blocs.append(
-            f'\n<section class="year-group" data-year-group aria-labelledby="annee-{annee}">'
+            f'\n<section class="year-group" data-year-group="{annee}" aria-labelledby="annee-{annee}">'
             f'<h2 class="year-group__title" id="annee-{annee}">{annee}</h2>'
             f'<ol class="press-list" role="list">'
             + "".join(rendre_communique(c, themes, root) for c in items)
@@ -238,19 +256,38 @@ def rendre_puces(data: dict) -> str:
 
 def rendre_derniers(data: dict, root: str, n: int = 3) -> str:
     themes = data["themes"]
-    cartes = []
+    lignes = []
     for c in data["communiques"][:n]:
-        cartes.append(
-            '<li class="news-card">'
-            f'<div class="news-card__meta"><time datetime="{c["date"]}">{date_fr(c["date"])}</time>'
+        lignes.append(
+            '<li class="news-item">'
+            f'<div class="news-item__meta"><time datetime="{c["date"]}">{date_fr(c["date"])}</time>'
             f'{rendre_tags(c, themes)}</div>'
-            f'<h3 class="news-card__title"><a href="{root}communiques-de-presse/#{esc(c["slug"])}">'
+            f'<h3 class="news-item__title"><a href="{root}communiques-de-presse/#{esc(c["slug"])}">'
             f'{esc(c["titre"])}</a></h3>'
-            f'<p class="news-card__summary">{esc(c["resume"])}</p>'
-            f'<span class="news-card__more" aria-hidden="true">Lire {icone("arrow")}</span>'
+            f'<p class="news-item__summary">{esc(c["resume"])}</p>'
+            f'{icone("arrow", "icon news-item__arrow")}'
             '</li>'
         )
-    return "\n" + "\n".join(cartes) + "\n"
+    return "\n" + "\n".join(lignes) + "\n"
+
+
+def rendre_citations(data: dict, root: str) -> str:
+    """Citations de l'accueil, dans l'ordre de leur champ « rang »."""
+    avec_citation = [c for c in data["communiques"] if c.get("citation")]
+    avec_citation.sort(key=lambda c: (c["citation"].get("rang", 99), c["date"]))
+    blocs = []
+    for i, c in enumerate(avec_citation):
+        cit = c["citation"]
+        lien = f'{root}communiques-de-presse/#{esc(c["slug"])}'
+        blocs.append(
+            f'<li class="quote{" quote--lead" if i == 0 else ""}"><figure>'
+            f'<blockquote class="quote__text" cite="{SITE_URL}communiques-de-presse/#{esc(c["slug"])}">'
+            f'<p>{guillemets(cit["texte"])}</p></blockquote>'
+            f'<figcaption class="quote__source"><span class="quote__author">{esc(cit["auteur"])}</span>'
+            f'<a href="{lien}">{esc(cit["source"])}, {date_fr(c["date"])}</a></figcaption>'
+            '</figure></li>'
+        )
+    return "\n" + "\n".join(blocs) + "\n"
 
 
 def rendre_partiel(nom: str, root: str, page: str) -> str:
@@ -261,6 +298,7 @@ def rendre_partiel(nom: str, root: str, page: str) -> str:
         return 'aria-current="page"' if m.group(1) == page else ""
 
     gabarit = re.sub(r"\{\{current:(\w+)\}\}", courant, gabarit)
+    gabarit = re.sub(r"\{\{active:(\w+)\}\}", lambda m: " is-active" if m.group(1) == page else "", gabarit)
     gabarit = re.sub(r"\s+>", ">", gabarit)  # espace laissé par un {{current}} vide
     return "\n" + gabarit.strip() + "\n"
 
@@ -313,6 +351,7 @@ def construire() -> dict[Path, str]:
             "header": lambda: rendre_partiel("header", root, page),
             "footer": lambda: rendre_partiel("footer", root, page),
             "latest": lambda: rendre_derniers(data, root),
+            "quotes": lambda: rendre_citations(data, root),
             "press-list": lambda: rendre_liste(data, root),
             "press-years": lambda: rendre_annees(data),
             "press-chips": lambda: rendre_puces(data),

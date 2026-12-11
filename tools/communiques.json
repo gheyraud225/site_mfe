@@ -25,6 +25,7 @@
       "date": "2022-01-28",
       "titre": "Initiative « Enfants sans tabac »",
       "resume": "Lettre de lecteur des présidents de MFNe et de la SNM en faveur de l’initiative « Enfants et jeunes sans publicité pour le tabac », soumise au vote le 13 février 2022. Le tabac reste la première cause de mortalité évitable en Suisse, avec 9 500 décès par an.",
+      "citation": {"texte": "Permettre aux enfants de rester non-fumeurs, est-ce que ça se discute vraiment ?", "auteur": "Dr Vladimir Mayor (MFNe) et Dr Dominique Bünzli (SNM)", "source": "Lettre de lecteur", "rang": 3},
       "themes": ["prevention", "votations"],
       "avec": ["SNM"],
       "documents": [
@@ -115,6 +116,7 @@
       "date": "2017-01-16",
       "titre": "Communiqué « HNE-Demain » en vue de la votation du 12 février 2017",
       "resume": "Communiqué de presse commun MFE Neuchâtel, SNM et ONP en soutien au contre-projet « HNE-demain » des autorités cantonales sur la réorganisation spatiale de l’Hôpital neuchâtelois.",
+      "citation": {"texte": "La santé doit réunir les neuchâtelois, et non les diviser", "auteur": "MFE Neuchâtel, SNM et ONP", "source": "Communiqué de presse", "rang": 1},
       "themes": ["sante", "votations"],
       "avec": ["SNM", "ONP"],
       "documents": [
@@ -138,6 +140,7 @@
       "date": "2015-07-08",
       "titre": "Article sur le futur des soins dans le canton",
       "resume": "Point de vue du groupe de presse de Médecins de famille Neuchâtel (MFNe) sur l’avenir des soins dans le canton, qui rappelle les besoins réels en soins de la population : moins de 10 % des Neuchâtelois sont hospitalisés chaque année.",
+      "citation": {"texte": "Notre métier est de s’occuper des personnes dans leur intégralité et non pas de les segmenter selon des critères technologiques ou de rentabilités des soins.", "auteur": "Le groupe de presse de MFNe", "source": "Article", "rang": 2},
       "themes": ["sante"],
       "avec": [],
       "contacts": "Dr Joël Rilliot et Dr Dominique Bünzli, co-présidents MFNe",
@@ -183,6 +186,7 @@
       "date": "2014-05-18",
       "titre": "Communiqué résultats soins médicaux de base",
       "resume": "Médecins de famille Neuchâtel et la Société Neuchâteloise de Pédiatrie remercient la population neuchâteloise, qui a soutenu à 93,7 % le contre-projet du Conseil fédéral pour les soins médicaux de base lors de la votation du 18 mai 2014.",
+      "citation": {"texte": "Cette victoire est celle des patients qui sont conscients du rôle primordial que jouent au quotidien les différents acteurs et partenaires des soins de base, dont font partie les médecins de famille.", "auteur": "MFNe et la SNP", "source": "Communiqué de presse commun", "rang": 4},
       "themes": ["votations"],
       "avec": ["SNP"],
       "documents": [
