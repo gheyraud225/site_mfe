@@ -1,0 +1,286 @@
+{
+  "_aide": "Liste des communiqués, du plus récent au plus ancien. Après modification : python3 tools/build.py",
+  "themes": {
+    "covid": "COVID-19",
+    "garde": "Garde & urgences",
+    "sante": "Système de santé",
+    "votations": "Votations",
+    "prevention": "Prévention",
+    "association": "Association & relève"
+  },
+  "communiques": [
+    {
+      "slug": "aide-a-la-domiciliation-ne-pour-les-medecins-generalistes",
+      "date": "2022-12-08",
+      "titre": "Aide à la domiciliation NE pour les médecins généralistes",
+      "resume": "L’État de Neuchâtel, la Société Neuchâteloise de Médecine et MFE Neuchâtel unissent leurs forces face à la pénurie de médecins de famille : les généralistes et les pédiatres qui souhaitent s’installer dans le canton bénéficient d’un accompagnement personnalisé dans leurs démarches et d’un parrainage par un membre de MFE Neuchâtel.",
+      "themes": ["association", "sante"],
+      "avec": ["État de Neuchâtel", "SNM"],
+      "documents": [
+        { "titre": "Communiqué de presse", "fichier": "20221208_CommPresse_MedecinsGeneralistesPediatres_Domiciliation.pdf" }
+      ]
+    },
+    {
+      "slug": "initiative-enfants-sans-tabac",
+      "date": "2022-01-28",
+      "titre": "Initiative « Enfants sans tabac »",
+      "resume": "Lettre de lecteur des présidents de MFNe et de la SNM en faveur de l’initiative « Enfants et jeunes sans publicité pour le tabac », soumise au vote le 13 février 2022. Le tabac reste la première cause de mortalité évitable en Suisse, avec 9 500 décès par an.",
+      "themes": ["prevention", "votations"],
+      "avec": ["SNM"],
+      "documents": [
+        { "titre": "Lettre de lecteur", "fichier": "Lettre_lecteur_DrMayor_DrBuenzli.pdf" }
+      ]
+    },
+    {
+      "slug": "communique-mfe-neuchatel-snm-vaccination-covid-19",
+      "date": "2021-11-08",
+      "titre": "COVID-19 et vaccination : communiqué MFE Neuchâtel et SNM",
+      "resume": "Les comités de la SNM et de MFE Neuchâtel encouragent la population encore non vaccinée à se faire vacciner au plus vite, et invitent chacun à en parler avec son médecin de famille en cas de questions ou de doutes.",
+      "themes": ["covid", "prevention"],
+      "avec": ["SNM"],
+      "documents": [
+        { "titre": "Communiqué", "fichier": "Communique-MFE-SNM-vaccination.pdf" },
+        { "titre": "Annonce pleine page", "fichier": "SNM_MFE_Annonce_Pleine_page.pdf" }
+      ]
+    },
+    {
+      "slug": "covid-19-poursuite-des-mesures-de-protection",
+      "date": "2020-07-01",
+      "titre": "COVID-19 : poursuite des mesures de protection",
+      "resume": "Face au relâchement des mesures de distanciation, les institutions et associations neuchâteloises de la santé et du social appellent les professionnels à relayer les règles de prudence auprès de leurs patients, avec un flyer d’information à diffuser.",
+      "themes": ["covid", "prevention"],
+      "avec": ["Institutions santé-social NE"],
+      "documents": [
+        { "titre": "Message aux professionnels", "fichier": "communication_inst_assocNE_covid-19.pdf" },
+        { "titre": "Flyer A5", "fichier": "COVID_19_flyer_A5_web.pdf" }
+      ]
+    },
+    {
+      "slug": "covid-19-et-reouverture-de-lecole-communique-mfe-neuchatel-et-snmcovid-19",
+      "date": "2020-05-15",
+      "titre": "COVID-19 et réouverture de l’école : communiqué MFE Neuchâtel et SNM",
+      "resume": "MFE Neuchâtel et la SNM appuient totalement le retour à l’école de l’ensemble des enfants, en s’appuyant sur les constats de la Société Suisse de Pédiatrie, et encouragent le dialogue entre médecins, parents et école en cas de doute.",
+      "themes": ["covid"],
+      "avec": ["SNM"],
+      "documents": [
+        { "titre": "Communiqué", "fichier": "Communique-MFE-SNM-reprise-scolaire_15_05_20.pdf" }
+      ]
+    },
+    {
+      "slug": "covid-19-adaptation-des-acteurs-de-sante-ne-au-dispositif-abc",
+      "date": "2020-04-20",
+      "titre": "COVID-19 : adaptation des acteurs de santé NE au dispositif ABC",
+      "resume": "Sous l’égide du canton, les hôpitaux, la SNM et MFE Neuchâtel organisent la prise en charge ambulatoire en trois filières (A, B et C), selon que les patients présentent ou non des symptômes de COVID-19.",
+      "themes": ["covid"],
+      "avec": ["Canton de Neuchâtel", "Hôpitaux", "SNM"],
+      "documents": [
+        { "titre": "Communiqué", "fichier": "2020-04-20_COVID_adaptation_ABC.pdf" }
+      ]
+    },
+    {
+      "slug": "covid-19-les-acteurs-de-sante-neuchatelois-unis",
+      "date": "2020-03-24",
+      "titre": "COVID-19 : les acteurs de santé neuchâtelois unis",
+      "resume": "Les acteurs neuchâtelois de la santé formalisent leur collaboration : un dispositif coordonné prend en charge les urgences légères non liées au coronavirus, tandis que de nombreux médecins installés s’engagent dans les structures COVID-19 du canton.",
+      "themes": ["covid", "garde"],
+      "avec": ["Canton de Neuchâtel", "Hôpitaux", "SNM"],
+      "documents": [
+        { "titre": "Communiqué", "fichier": "2020-03-24-CP-Acteurs-neuchatelois-sante-unis-face-au-COVID-19.pdf" }
+      ]
+    },
+    {
+      "slug": "bilan-positif-pour-le-dispositif-de-garde-de-premier-recours-2015",
+      "date": "2019-03-08",
+      "titre": "Bilan positif pour le dispositif de garde de premier recours 2015",
+      "resume": "Plus de trois ans après sa réorganisation, le dispositif de garde médicale de premier recours dresse un bilan très positif : 98 % des patients interrogés se disent satisfaits du délai de prise en charge et 99,5 % de sa qualité.",
+      "themes": ["garde"],
+      "avec": ["Canton de Neuchâtel", "HNE", "SNM"],
+      "documents": [
+        { "titre": "Communiqué", "fichier": "Comm_Garde_3_ans_HNE_SCSP_SNM_Final.pdf" }
+      ]
+    },
+    {
+      "slug": "communique-de-presse-rapport-du-ce-concernant-la-mise-en-oeuvre-de-linitiative-hh",
+      "date": "2018-04-27",
+      "titre": "Rapport du Conseil d’État concernant la mise en œuvre de l’initiative H+H",
+      "resume": "Communiqué des comités de la SNM et de MFE Neuchâtel sur le rapport du Conseil d’État au Grand Conseil concernant la mise en œuvre de l’initiative H+H : vives inquiétudes sur les aspects financiers, la formation et la relève médicale, et soutien au personnel de l’HNE.",
+      "themes": ["sante"],
+      "avec": ["SNM"],
+      "documents": [
+        { "titre": "Communiqué de presse", "fichier": "Comm_Presse_HH_Comites_SNM_MFE_avril_2018.pdf" }
+      ]
+    },
+    {
+      "slug": "communique-hne-demain-en-vue-de-la-votation-du-12-fevrier-2017",
+      "date": "2017-01-16",
+      "titre": "Communiqué « HNE-Demain » en vue de la votation du 12 février 2017",
+      "resume": "Communiqué de presse commun MFE Neuchâtel, SNM et ONP en soutien au contre-projet « HNE-demain » des autorités cantonales sur la réorganisation spatiale de l’Hôpital neuchâtelois.",
+      "themes": ["sante", "votations"],
+      "avec": ["SNM", "ONP"],
+      "documents": [
+        { "titre": "Communiqué de presse", "fichier": "Comm_presse_16_01_17.pdf" },
+        { "titre": "Flyer A4", "fichier": "FlyerA4OrgSpat.pdf" }
+      ]
+    },
+    {
+      "slug": "position-snm-mfe-neuchatel-sur-le-projet-du-ce-organisation-spatiale-de-lhne",
+      "date": "2016-05-13",
+      "titre": "Position SNM / MFE Neuchâtel sur le projet du CE : organisation spatiale de l’HNE",
+      "resume": "Présentation faite à la presse le 13 mai 2016, qui reflète l’avis de MFE Neuchâtel et de la SNM sur le projet d’organisation spatiale de l’HNE, après consultation de leurs membres réunis en assemblée.",
+      "themes": ["sante"],
+      "avec": ["SNM"],
+      "documents": [
+        { "titre": "Présentation à la presse", "fichier": "Presse_OrgSpat_13_05_2016.pdf" }
+      ]
+    },
+    {
+      "slug": "article-sur-le-futur-des-soins-dans-le-canton",
+      "date": "2015-07-08",
+      "titre": "Article sur le futur des soins dans le canton",
+      "resume": "Point de vue du groupe de presse de Médecins de famille Neuchâtel (MFNe) sur l’avenir des soins dans le canton, qui rappelle les besoins réels en soins de la population : moins de 10 % des Neuchâtelois sont hospitalisés chaque année.",
+      "themes": ["sante"],
+      "avec": [],
+      "contacts": "Dr Joël Rilliot et Dr Dominique Bünzli, co-présidents MFNe",
+      "documents": [
+        { "titre": "Article", "fichier": "MFNE_repartition_soins_v06_07_15.pdf" }
+      ]
+    },
+    {
+      "slug": "communique-de-presse-vaccination-en-pharmacie",
+      "date": "2015-06-22",
+      "titre": "Communiqué de presse vaccination en pharmacie",
+      "resume": "L’Ordre Neuchâtelois des Pharmaciens (ONP) et MFNe signent une convention permettant aux Neuchâtelois sans médecin traitant de se faire vacciner en pharmacie contre des affections courantes, comme la grippe saisonnière et la rougeole.",
+      "themes": ["prevention"],
+      "avec": ["ONP"],
+      "documents": [
+        { "titre": "Communiqué", "fichier": "Comm_Presse_Vaccin_ONP_MFNe.pdf" }
+      ]
+    },
+    {
+      "slug": "communique-de-presse-creation-mfe-neuchatel",
+      "date": "2015-06-18",
+      "titre": "Communiqué de presse : création de MFE Neuchâtel",
+      "resume": "Les comités de MFNe et de la SNP annoncent leur association au sein de Médecins de famille et de l’enfance Neuchâtel (MFE Neuchâtel), depuis l’assemblée fondatrice du 4 juin 2015.",
+      "themes": ["association"],
+      "avec": ["SNP"],
+      "documents": [
+        { "titre": "Communiqué", "fichier": "Comm_Presse_MFE_Neuchatel_2015.pdf" }
+      ]
+    },
+    {
+      "slug": "communique-caisse-publique",
+      "date": "2014-07-04",
+      "titre": "Communiqué caisse publique",
+      "resume": "Communiqué du comité neuchâtelois de soutien à la caisse publique d’assurance-maladie, constitué le 3 juillet 2014.",
+      "themes": ["sante", "votations"],
+      "avec": ["Comité neuchâtelois pour la caisse publique"],
+      "documents": [
+        { "titre": "Communiqué", "fichier": "Te3U6B-Communique_04_07_2014_Caisse_publique.pdf" }
+      ]
+    },
+    {
+      "slug": "communique-resultats-soins-medicaux-de-base",
+      "date": "2014-05-18",
+      "titre": "Communiqué résultats soins médicaux de base",
+      "resume": "Médecins de famille Neuchâtel et la Société Neuchâteloise de Pédiatrie remercient la population neuchâteloise, qui a soutenu à 93,7 % le contre-projet du Conseil fédéral pour les soins médicaux de base lors de la votation du 18 mai 2014.",
+      "themes": ["votations"],
+      "avec": ["SNP"],
+      "documents": [
+        { "titre": "Communiqué de presse commun", "fichier": "comm_MFNe_SNP_18.05.14.pdf" }
+      ]
+    },
+    {
+      "slug": "communique-oui-aux-soins-medicaux-de-base",
+      "date": "2014-04-24",
+      "titre": "Communiqué OUI aux soins médicaux de base",
+      "resume": "Médecins de famille Neuchâtel et la Société Neuchâteloise de Pédiatrie appellent à voter OUI le 18 mai 2014 aux soins médicaux de base.",
+      "themes": ["votations"],
+      "avec": ["SNP"],
+      "documents": []
+    },
+    {
+      "slug": "communique-144-et-garde-hotline-du-04-11-2013",
+      "date": "2013-11-04",
+      "titre": "Communiqué 144 et garde / hotline du 04.11.2013",
+      "resume": "Le comité de MFNe rappelle que 80 % des appels au 144 concernent la médecine de garde et recommande de voter OUI, le 24 novembre 2013, à la modification de la loi de santé sur les appels sanitaires urgents.",
+      "themes": ["garde", "votations"],
+      "avec": [],
+      "documents": [
+        { "titre": "Communiqué 144 et garde médicale / hotline de pédiatrie", "fichier": "comm_garde_MFNe_04.11.13.pdf" }
+      ]
+    },
+    {
+      "slug": "communique-collectif-144-pour-le-oui",
+      "date": "2013-08-02",
+      "titre": "Communiqué collectif 144 pour le OUI",
+      "resume": "Suite à l’aboutissement du référendum des pompiers, le collectif « 144 – OUI à une centrale de qualité », MFNe et la SNP lancent la campagne pour le OUI à la votation du 24 novembre 2013.",
+      "themes": ["garde", "votations"],
+      "avec": ["Collectif NE-144", "SNP"],
+      "documents": [
+        { "titre": "Communiqué pour le OUI le 24 novembre 2013", "fichier": "Communique_144_OUI_02.08.2013.pdf" }
+      ]
+    },
+    {
+      "slug": "communique-collectif-ne-144",
+      "date": "2013-07-05",
+      "titre": "Communiqué collectif NE-144",
+      "resume": "Les médecins de famille et les pédiatres neuchâtelois rejoignent le collectif NE-144 pour une centrale téléphonique des appels sanitaires urgents de qualité.",
+      "themes": ["garde"],
+      "avec": ["Collectif NE-144", "SNP"],
+      "documents": [
+        { "titre": "Communiqué commun", "fichier": "CommuniqueNE-144_05.7.2013.pdf" }
+      ]
+    },
+    {
+      "slug": "contre-le-referendum-144",
+      "date": "2013-05-08",
+      "titre": "Contre le référendum 144",
+      "resume": "Médecins de famille Neuchâtel, la Société neuchâteloise de pédiatrie, la Société neuchâteloise de médecine et l’Hôpital neuchâtelois demandent à la population neuchâteloise de ne pas signer le référendum des pompiers contre la délocalisation du 144.",
+      "themes": ["garde"],
+      "avec": ["SNP", "SNM", "HNE"],
+      "documents": [
+        { "titre": "Affiche A4", "fichier": "AfficheA4_Ref_144.pdf" }
+      ]
+    },
+    {
+      "slug": "centrale-dappel-sanitaires-urgent-144",
+      "date": "2013-03-14",
+      "titre": "Centrale d’appels sanitaires urgents 144",
+      "resume": "Communiqué de presse commun de MFNe, de la SNM et de l’HNE, qui soutiennent unanimement le projet du Conseil d’État de transférer la centrale neuchâteloise d’appels sanitaires urgents 144 à la Fondation Urgences Santé de Lausanne.",
+      "themes": ["garde"],
+      "avec": ["SNM", "HNE"],
+      "documents": [
+        { "titre": "Communiqué de presse commun du 14.03.2013", "fichier": "Centrale_Tel_Comm_MFNe_SNM_HNE_03_13.pdf" }
+      ]
+    },
+    {
+      "slug": "changement-de-nom-anmo-mfne",
+      "date": "2012-09-01",
+      "titre": "Changement de nom ANMO – MFNe",
+      "resume": "L’Association Neuchâteloise des Médecins Omnipraticiens (ANMO) devient Médecins de famille Neuchâtel (MFNe). Son engagement, ses objectifs et ses valeurs ne changent pas.",
+      "themes": ["association"],
+      "avec": [],
+      "texte": [
+        "L’ANMO (Association Neuchâteloise des Médecins Omnipraticiens) fut, en Suisse, la première société cantonale réunissant les médecins omnipraticiens. Dès sa création, en 1956, elle a d’emblée accueilli les médecins internistes. Elle a donc un long passé de défense non seulement des intérêts professionnels des médecins de premier recours, mais aussi et surtout de valeurs humanistes dans la prise en charge des patients.",
+        "Suite à la création récente de la Société Suisse de Médecine de Famille et dans un souci de clarté, elle a décidé de changer de nom. Elle s’appellera désormais Médecins de famille Neuchâtel (MFNe). Son engagement, ses objectifs, ses valeurs ne changeront pas. Dans le cadre de la pénurie annoncée de médecins de premier recours, un accent particulier a été porté sur la relève médicale.",
+        "Pour tout renseignement complémentaire, on peut s’adresser à la Doctoresse Francine Glassey-Perrenoud, Présidente, rue de la Serre 32, 2300 La Chaux-de-Fonds, tél. 032 914 14 15."
+      ],
+      "documents": []
+    },
+    {
+      "slug": "communique-de-presse-du-x",
+      "date": "2012-08-30",
+      "titre": "Bus Médecin de famille",
+      "resume": "Le samedi 8 septembre 2012, Médecins de famille Neuchâtel et la Société neuchâteloise de pédiatrie organisent une manifestation de soutien à l’initiative populaire « Oui à la médecine de famille », à La Chaux-de-Fonds et à Neuchâtel.",
+      "themes": ["votations"],
+      "avec": ["SNP"],
+      "texte": [
+        "Médecins de famille Neuchâtel organise, en collaboration avec la Société neuchâteloise de pédiatrie, le samedi 8 septembre 2012 une manifestation de soutien à l’initiative populaire « Oui à la médecine de famille », lancée le 1.4.2009 et déposée le 1.4.2010 avec plus de 200 000 signatures.",
+        "La manifestation se déroulera de 9h00 à 12h00 devant la Migros des Éplatures, rue Charles-Naine 44 à La Chaux-de-Fonds, et de 14h00 à 17h00 sur la place du Marché à Neuchâtel. Les membres des deux associations proposeront, autour d’une exposition itinérante dans un bus spécialement affrété, des animations musicales et théâtrales pour animer la journée.",
+        "Notre but est d’informer la population neuchâteloise de nos revendications pour la promotion et le développement de la médecine de famille en Suisse. Les récentes propositions du Conseiller fédéral Alain Berset et de la CSSS-E ne satisfont pas entièrement aux exigences fondamentales demandées par l’initiative « Oui à la médecine de famille ». Le comité d’initiative a décidé le 19 juin 2012 de ne pas retirer l’initiative et ce malgré les récentes propositions constructives dans ce dossier complexe.",
+        "Pour le comité et personne de contact : Dr Joël Rilliot, vice-président de Médecins de famille Neuchâtel, rue de la Fin 14, 2016 Cortaillod, tél. 032 842 22 32."
+      ],
+      "documents": []
+    }
+  ]
+}
